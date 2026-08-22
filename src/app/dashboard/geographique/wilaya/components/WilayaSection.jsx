@@ -2,6 +2,7 @@ import config from "@/app/config/environment";
 import { useUser } from "@/app/contexts/UserContext";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   BanIcon,
   CheckIcon,
   Download,
@@ -14,6 +15,7 @@ import {
   X,
   XCircleIcon,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CreateWilayaModal from "./CreateWilayaModal";
 import ImportWilayaModal from "./ImoprtWilayaModal";
@@ -49,6 +51,8 @@ const WilayaSection = () => {
   const [isUpdated, setIsUpdated] = useState(true);
 
   const currentColors = wilayaSectionColors[theme];
+
+  const router = useRouter();
 
   // Fetch wilayas list
   useEffect(() => {
@@ -161,14 +165,10 @@ const WilayaSection = () => {
         console.error("Error updating wilaya status:", data.message);
       } else {
         setWilayas((prev) =>
-          prev.map((w) =>
-            w.code === code ? { ...w, isActive: !isActive } : w
-          )
+          prev.map((w) => (w.code === code ? { ...w, isActive: !isActive } : w))
         );
         setFilteredWilayas((prev) =>
-          prev.map((w) =>
-            w.code === code ? { ...w, isActive: !isActive } : w
-          )
+          prev.map((w) => (w.code === code ? { ...w, isActive: !isActive } : w))
         );
       }
     } catch (error) {
@@ -448,11 +448,20 @@ const WilayaSection = () => {
 
                         const actionButtons = [
                           ...(isAdmin
-                            ? [{ icon: Edit3, title: "Modifier" }]
+                            ? [
+                                {
+                                  icon: Edit3,
+                                  title: "Modifier",
+                                },
+                              ]
                             : []),
                           {
                             icon: item.isActive ? BanIcon : CheckIcon,
                             title: item.isActive ? "Désactiver" : "Activer",
+                          },
+                          {
+                            icon: ArrowRight,
+                            title: "Communes",
                           },
                         ];
 
@@ -556,6 +565,10 @@ const WilayaSection = () => {
                                           item.code,
                                           item.isActive
                                         );
+                                      } else if (button.icon === ArrowRight) {
+                                        router.push(
+                                          `/dashboard/geographique/wilaya/${item.code}/communes`
+                                        );
                                       }
                                     }}
                                   >
@@ -579,7 +592,7 @@ const WilayaSection = () => {
               <p className={`text-sm ${currentColors.text.secondary}`}>
                 Affichage de{" "}
                 <span className="font-medium">
-                  {(currentPage) * wilayaPerPage + 1}
+                  {currentPage * wilayaPerPage + 1}
                 </span>{" "}
                 à{" "}
                 <span className="font-medium">
@@ -608,7 +621,7 @@ const WilayaSection = () => {
                 >
                   {currentPage}
                 </motion.span>
-                {(currentPage + 1) < totalPages && (
+                {currentPage + 1 < totalPages && (
                   <motion.button
                     onClick={() => setCurrentPage((prev) => prev + 1)}
                     whileHover={{ scale: 1.05 }}

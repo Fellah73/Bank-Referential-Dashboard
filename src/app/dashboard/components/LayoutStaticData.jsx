@@ -35,13 +35,6 @@ export const sidebarItems = [
         icon: Map,
         roles: ["ADMIN", "AGENT"],
       },
-      {
-        id: "geographique-commune",
-        label: "Commune",
-        href: "/dashboard/geographique/commune",
-        icon: MapPinned,
-        roles: ["ADMIN", "AGENT"],
-      },
     ],
   },
   {
