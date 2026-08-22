@@ -72,7 +72,6 @@ const CreatePaysModal = ({ isOpen, onClose, setIsUpdated }) => {
   const createPays = async () => {
     try {
 
-      console.log("Sending data to API:", paysData);
       const response = await fetch(`${config.apiUrl}/geographic/pays`, {
         method: "POST",
         headers: {
@@ -101,7 +100,6 @@ const CreatePaysModal = ({ isOpen, onClose, setIsUpdated }) => {
 
       const data = await response.json();
 
-      console.log("Response from API:", data);
       if (data.success) {
         setSuccess(true);
         setIsUpdated(true);

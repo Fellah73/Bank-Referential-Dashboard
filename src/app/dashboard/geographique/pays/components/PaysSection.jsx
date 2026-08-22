@@ -55,7 +55,7 @@ const PaysSection = () => {
     const fetchPays = async () => {
       try {
         const response = await fetch(
-          `${config.apiUrl}/geographic/pays?perPage=${paysPerPage}&page=${currentPage}`,
+          `${config.apiUrl}/geographic/pays?size=${paysPerPage}&page=${currentPage}`,
           {
             method: "GET",
             headers: {
@@ -70,8 +70,6 @@ const PaysSection = () => {
         }
 
         const result = await response.json();
-
-        console.log("Fetched pays:", result);
 
         if (!result.success) {
           console.error("Error fetching pays:", result.message);
@@ -90,10 +88,6 @@ const PaysSection = () => {
     };
     fetchPays();
   }, [currentPage, isUpdated]);
-
-  useEffect(() => {
-    console.log(pays);
-  }, [pays]);
 
   // filter useEffect hook
   useEffect(() => {
@@ -577,16 +571,16 @@ const PaysSection = () => {
               <p className={`text-sm ${currentColors.text.secondary}`}>
                 Affichage de{" "}
                 <span className="font-medium">
-                  {(currentPage - 1) * paysPerPage + 1}
+                  {(currentPage) * paysPerPage + 1}
                 </span>{" "}
                 à{" "}
                 <span className="font-medium">
-                  {Math.min(currentPage * paysPerPage, totalPays)}
+                  {Math.min((currentPage + 1) * paysPerPage, totalPays)}
                 </span>{" "}
                 sur <span className="font-medium">{totalPays}</span> résultats
               </p>
               <div className="flex items-center space-x-2">
-                {currentPage > 1 && (
+                {currentPage >= 1 && (
                   <motion.button
                     onClick={() =>
                       setCurrentPage((prev) => Math.max(prev - 1, 1))
@@ -605,7 +599,7 @@ const PaysSection = () => {
                 >
                   {currentPage}
                 </motion.span>
-                {currentPage < totalPages && (
+                {(currentPage + 1) < totalPages && (
                   <motion.button
                     onClick={() => setCurrentPage((prev) => prev + 1)}
                     whileHover={{ scale: 1.05 }}
