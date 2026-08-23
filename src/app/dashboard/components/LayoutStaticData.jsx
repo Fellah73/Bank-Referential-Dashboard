@@ -8,9 +8,8 @@ import {
   Globe2,
   Landmark,
   Map,
-  MapPinned,
   Scale,
-  ShieldCheck,
+  ShieldCheck
 } from "lucide-react";
 
 export const sidebarItems = [
@@ -49,13 +48,6 @@ export const sidebarItems = [
         label: "Établissement",
         href: "/dashboard/bancaire/etablissement",
         icon: Building2,
-        roles: ["ADMIN", "AGENT"],
-      },
-      {
-        id: "bancaire-agence",
-        label: "Agence",
-        href: "/dashboard/bancaire/agence",
-        icon: Landmark,
         roles: ["ADMIN", "AGENT"],
       },
       {
