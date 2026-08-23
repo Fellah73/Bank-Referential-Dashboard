@@ -35,7 +35,7 @@ const PaysSection = () => {
 
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const [paysPerPage, setPaysPerPage] = useState(5);
+  const [paysPerPage, setPaysPerPage] = useState(8);
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [totalPays, setTotalPays] = useState(0);
@@ -583,7 +583,7 @@ const PaysSection = () => {
                 {currentPage >= 1 && (
                   <motion.button
                     onClick={() =>
-                      setCurrentPage((prev) => Math.max(prev - 1, 1))
+                      setCurrentPage((prev) => Math.max(prev - 1, 0))
                     }
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
