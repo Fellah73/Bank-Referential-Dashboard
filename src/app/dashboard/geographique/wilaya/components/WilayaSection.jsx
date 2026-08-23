@@ -592,7 +592,7 @@ const WilayaSection = () => {
               <p className={`text-sm ${currentColors.text.secondary}`}>
                 Affichage de{" "}
                 <span className="font-medium">
-                  {currentPage * wilayaPerPage + 1}
+                  {(currentPage) * wilayaPerPage + 1}
                 </span>{" "}
                 à{" "}
                 <span className="font-medium">
