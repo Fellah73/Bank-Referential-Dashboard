@@ -74,14 +74,14 @@ const ImportCommuneModal = ({ isOpen, onClose, wilayaCode, setIsUpdated }) => {
       const formData = new FormData();
       formData.append("file", file);
 
-      const response = await fetch(
-        `${config.apiUrl}/geographic/wilaya/${wilayaCode}/commune/bulk-import?updateIfExists=${updateIfExists}`,
-        {
-          method: "POST",
-          credentials: "include",
-          body: formData,
-        }
-      );
+      const url = wilayaCode ? `${config.apiUrl}/geographic/wilaya/${wilayaCode}/commune/bulk-import?updateIfExists=${updateIfExists}`
+      : `${config.apiUrl}/geographic/commune/bulk-import?updateIfExists=${updateIfExists}`;
+
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      });
 
       const data = await response.json();
 

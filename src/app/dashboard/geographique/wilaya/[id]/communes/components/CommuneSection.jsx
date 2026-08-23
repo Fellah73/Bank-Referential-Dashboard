@@ -49,6 +49,8 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
   const [totalCommunes, setTotalCommunes] = useState(0);
   const [communes, setCommunes] = useState(null);
   const [filteredCommunes, setFilteredCommunes] = useState(null);
+  const [searchedCommunes, setSearchedCommunes] = useState(null);
+  const [search, setSearch] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [selectedCommune, setSelectedCommune] = useState(null);
@@ -62,7 +64,7 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
     const fetchWilaya = async () => {
       try {
         const response = await fetch(
-          `${config.apiUrl}/geographic/wilaya/search?searchTerm=${wilayaCode}`,
+          `${config.apiUrl}/geographic/wilaya/${wilayaCode}`,
           {
             method: "GET",
             headers: { "Content-Type": "application/json" },
@@ -71,10 +73,7 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
         );
         const result = await response.json();
         if (result.success) {
-          const exactMatch = result.data.content.find(
-            (w) => w.code === wilayaCode
-          );
-          setWilaya(exactMatch || null);
+          setWilaya(result.data);
         }
       } catch (error) {
         console.error("Error fetching wilaya info:", error);
@@ -83,7 +82,6 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
     fetchWilaya();
   }, [wilayaCode]);
 
-  // Fetch communes de la wilaya
   useEffect(() => {
     if (!wilayaCode) return;
 
@@ -118,29 +116,55 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
     fetchCommunes();
   }, [wilayaCode, currentPage, isUpdated]);
 
+  // filter useEffect hook
   useEffect(() => {
     if (!communes) return;
-
-    let result = communes;
-
-    if (selectedStatus !== "all") {
-      result = result.filter(
+    if (searchTerm !== "" && searchTerm.length < 2) return;
+    const source = search ? searchedCommunes : communes;
+    if (!source) return;
+    if (selectedStatus === "all") {
+      setFilteredCommunes(source);
+    } else {
+      const filtered = source.filter(
         (c) => c.isActive === (selectedStatus === "active")
       );
+      setFilteredCommunes(filtered);
     }
+  }, [communes, selectedStatus, searchTerm, search, searchedCommunes]);
 
-    if (searchTerm.trim() !== "") {
-      const term = searchTerm.trim().toLowerCase();
-      result = result.filter(
-        (c) =>
-          c.libelle?.toLowerCase().includes(term) ||
-          c.libelleAr?.includes(searchTerm.trim()) ||
-          c.code?.includes(term)
-      );
-    }
+  // search useEffect hook
+  useEffect(() => {
+    if (!communes) return;
+    if (!search) return;
+    const searchLower = searchTerm.toLowerCase();
+    if (searchLower.length < 2) return;
+    setSelectedStatus("all");
 
-    setFilteredCommunes(result);
-  }, [communes, selectedStatus, searchTerm]);
+    const searchCommunes = async () => {
+      try {
+        const response = await fetch(
+          `${config.apiUrl}/geographic/commune/search?searchTerm=${searchTerm}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            credentials: "include",
+          }
+        );
+        const result = await response.json();
+        if (!result.success) {
+          console.error("Error searching communes:", result.message);
+        } else {
+          setSearchedCommunes(result.data.content);
+          setFilteredCommunes(result.data.content);
+        }
+      } catch (error) {
+        console.error("Error searching communes:", error);
+      }
+    };
+    searchCommunes();
+  }, [communes, searchTerm, search]);
 
   const handleUpdateCommuneStatus = async (code, isActive) => {
     try {
@@ -187,7 +211,7 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "communes_export.xlsx";
+      link.download = "communes_" + wilaya.libelle + "_export.xlsx";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -232,35 +256,38 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
                   />
                 </div>
                 <div>
-                  <div className="flex items-center space-x-3">
+                  <div className="flex flex-col items-center space-x-3">
                     <h1
                       className={`text-3xl font-bold tracking-wider ${currentColors.text.primary}`}
                     >
                       Communes
                     </h1>
-                    {wilaya && (
-                      <span
-                        className={`px-3 py-1 rounded-full text-sm font-semibold border ${currentColors.border} ${currentColors.text.accent} bg-[#B8912F]/10`}
-                      >
-                        {wilaya.libelle} — {wilaya.code}
-                      </span>
-                    )}
+                    <div className="flex flex-row items-center space-x-5">
+                      {wilaya && (
+                        <span
+                          className={`px-3 py-1 rounded-full text-base font-semibold border ${currentColors.border} ${currentColors.text.accent} bg-[#B8912F]/10`}
+                        >
+                          {wilaya.libelle} — {wilaya.code}
+                        </span>
+                      )}
+
+                      {wilaya?.libelleAr && (
+                        <span
+                          dir="rtl"
+                          className={`px-3 py-1 rounded-full text-base font-semibold border ${currentColors.border} ${currentColors.text.accent} bg-[#B8912F]/10`}
+                        >
+                          {wilaya.libelleAr}
+                        </span>
+                      )}
+                      {!wilaya && (
+                        <p
+                          className={`text-sm mt-1 ${currentColors.text.secondary}`}
+                        >
+                          Wilaya {wilayaCode}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  {wilaya?.libelleAr && (
-                    <p
-                      dir="rtl"
-                      className={`text-base mt-1 ${currentColors.text.secondary}`}
-                    >
-                      {wilaya.libelleAr}
-                    </p>
-                  )}
-                  {!wilaya && (
-                    <p
-                      className={`text-base mt-1 ${currentColors.text.secondary}`}
-                    >
-                      Wilaya {wilayaCode}
-                    </p>
-                  )}
                 </div>
               </div>
 
@@ -366,11 +393,17 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
             className={`${currentColors.card} ${currentColors.border} border rounded-2xl p-6 shadow-lg mb-8`}
           >
             <div className="flex flex-col lg:flex-row items-center lg:justify-between space-y-4 lg:space-y-0 lg:space-x-4">
-              {/* Search (locale, dans la page chargée) */}
+              {/* Search */}
               <div className="relative flex-1 max-w-md">
-                <Search
-                  className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 ${currentColors.text.secondary}`}
-                />
+                <button
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 p-1 rounded-full focus:outline-none hover:cursor-pointer transition-colors"
+                  aria-label="Search"
+                  onClick={() => setSearch(true)}
+                >
+                  <Search
+                    className={`w-5 h-5 ${currentColors.text.secondary}`}
+                  />
+                </button>
                 <input
                   type="text"
                   placeholder="Rechercher une commune..."
@@ -385,7 +418,10 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
                     exit={{ opacity: 0, scale: 0.8 }}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    onClick={() => setSearchTerm("")}
+                    onClick={() => {
+                      setSearchTerm("");
+                      setSearch(false);
+                    }}
                     className="absolute right-4 top-1/2 transform -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center transition-colors"
                     aria-label="Clear search"
                   >
@@ -598,7 +634,7 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
               <p className={`text-sm ${currentColors.text.secondary}`}>
                 Affichage de{" "}
                 <span className="font-medium">
-                  {(currentPage) * communePerPage + 1}
+                  {currentPage * communePerPage + 1}
                 </span>{" "}
                 à{" "}
                 <span className="font-medium">

@@ -18,6 +18,9 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CreateWilayaModal from "./CreateWilayaModal";
+import ExportChoiceModal from "./ExportChoiceModal";
+import ImportChoiceModal from "./ImportChoiceModal";
+import ImportCommuneModal from "../[id]/communes/components/ImportCommuneModal";
 import ImportWilayaModal from "./ImoprtWilayaModal";
 import UpdateWilayaModal from "./UpdateWilayaModal";
 import {
@@ -33,7 +36,10 @@ const WilayaSection = () => {
   const { user } = useUser();
   const isAdmin = user?.role === "ADMIN";
   const [isExporting, setIsExporting] = useState(false);
+  const [showImportChoiceModal, setShowImportChoiceModal] = useState(false);
+  const [showExportChoiceModal, setShowExportChoiceModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [showImportCommuneModal, setShowImportCommuneModal] = useState(false);
 
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -208,6 +214,35 @@ const WilayaSection = () => {
     }
   };
 
+  const handleExportCommuneBulk = async () => {
+    try {
+      const response = await fetch(
+        `${config.apiUrl}/geographic/commune/bulk-export`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
+
+      if (!response.ok) {
+        console.error(`Export failed with status: ${response.status}`);
+        return;
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "communes_export.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error exporting communes:", error);
+    }
+  };
+
   return (
     <>
       <motion.div
@@ -255,7 +290,7 @@ const WilayaSection = () => {
 
                 {isAdmin && (
                   <motion.button
-                    onClick={() => setShowImportModal(true)}
+                    onClick={() => setShowImportChoiceModal(true)}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className={`px-5 py-3 rounded-xl ${currentColors.button.secondary} font-medium shadow-lg flex items-center space-x-2`}
@@ -266,16 +301,14 @@ const WilayaSection = () => {
                 )}
 
                 <motion.button
-                  onClick={handleExportBulk}
+                  onClick={() => setShowExportChoiceModal(true)}
                   disabled={isExporting}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className={`px-5 py-3 rounded-xl ${currentColors.button.primary} font-medium shadow-lg flex items-center space-x-2 disabled:opacity-50`}
                 >
                   <Download className="size-5" />
-                  <span className="hidden sm:inline">
-                    {isExporting ? "Export..." : "Exporter"}
-                  </span>
+                  <span className="hidden sm:inline">Exporter</span>
                 </motion.button>
               </div>
             </div>
@@ -659,6 +692,37 @@ const WilayaSection = () => {
           isOpen={showImportModal}
           onClose={() => setShowImportModal(false)}
           setIsUpdated={setIsUpdated}
+        />
+      )}
+
+      {showImportCommuneModal && (
+        <ImportCommuneModal
+          isOpen={showImportCommuneModal}
+          onClose={() => setShowImportCommuneModal(false)}
+          setIsUpdated={setIsUpdated}
+        />
+      )}
+
+      {showImportChoiceModal && (
+        <ImportChoiceModal
+          isOpen={showImportChoiceModal}
+          onClose={() => setShowImportChoiceModal(false)}
+          onSelect={(type) => {
+            if (type === "wilaya") {
+              setShowImportModal(true);
+            } else if (type === "commune") {
+              setShowImportCommuneModal(true);
+            }
+          }}
+        />
+      )}
+
+      {showExportChoiceModal && (
+        <ExportChoiceModal
+          isOpen={showExportChoiceModal}
+          onClose={() => setShowExportChoiceModal(false)}
+          onExportWilaya={handleExportBulk}
+          onExportCommune={handleExportCommuneBulk}
         />
       )}
     </>
