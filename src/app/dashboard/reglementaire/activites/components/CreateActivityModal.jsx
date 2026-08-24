@@ -262,7 +262,6 @@ const CreateActivityModal = ({ isOpen, onClose, setIsUpdated }) => {
                         id="code"
                         value={activiteData.code}
                         onChange={(e) => {
-                          // Chiffres uniquement, 6 max, zéros à gauche conservés
                           const digitsOnly = e.target.value
                             .replace(/\D/g, "")
                             .slice(0, 6);

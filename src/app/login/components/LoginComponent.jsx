@@ -77,7 +77,6 @@ export default function LoginComponent() {
       });
 
       if (!response.ok) {
-        // convert to json if possible
         let errorDetailJson;
         try {
           errorDetailJson = JSON.parse(await response.text());

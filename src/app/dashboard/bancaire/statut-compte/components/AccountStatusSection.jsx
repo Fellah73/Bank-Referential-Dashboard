@@ -46,7 +46,6 @@ const AccountStatusSection = () => {
 
   const currentColors = accountStatusSectionColors[theme];
 
-  // Fetch account statuses list
   useEffect(() => {
     const fetchAccountStatuses = async () => {
       try {
@@ -85,7 +84,6 @@ const AccountStatusSection = () => {
     fetchAccountStatuses();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!accountStatuses) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -107,7 +105,6 @@ const AccountStatusSection = () => {
     searchedAccountStatuses,
   ]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!accountStatuses) return;
     if (!search) return;

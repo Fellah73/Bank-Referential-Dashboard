@@ -61,7 +61,6 @@ const AgencesSection = ({ etablissementCode: etablissementCodeProp }) => {
 
   const currentColors = agenceSectionColors[theme];
 
-  // Fetch etablissement info (pour le header)
   useEffect(() => {
     if (!etablissementCode) return;
 
@@ -86,7 +85,6 @@ const AgencesSection = ({ etablissementCode: etablissementCodeProp }) => {
     fetchEtablissement();
   }, [etablissementCode]);
 
-  // Fetch agences list
   useEffect(() => {
     if (!etablissementCode) return;
 
@@ -122,7 +120,6 @@ const AgencesSection = ({ etablissementCode: etablissementCodeProp }) => {
     fetchAgences();
   }, [etablissementCode, currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!agences) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -138,7 +135,6 @@ const AgencesSection = ({ etablissementCode: etablissementCodeProp }) => {
     }
   }, [agences, selectedStatus, searchTerm, search, searchedAgences]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!agences) return;
     if (!search) return;

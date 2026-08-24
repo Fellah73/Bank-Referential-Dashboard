@@ -50,7 +50,6 @@ const ActivitesSection = () => {
 
   const currentColors = activitesSectionColors[theme];
 
-  // Fetch activités
   useEffect(() => {
     const fetchActivites = async () => {
       try {
@@ -85,7 +84,6 @@ const ActivitesSection = () => {
     fetchActivites();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!activites) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -101,7 +99,6 @@ const ActivitesSection = () => {
     }
   }, [activites, selectedStatus, searchTerm, search, searchedActivites]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!activites) return;
     if (!search) return;

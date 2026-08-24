@@ -17,7 +17,6 @@ const SearchFormeJuridiqueModal = ({ isOpen, onClose, onSelect }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Réinitialise l'état à chaque ouverture du modal
   useEffect(() => {
     if (isOpen) {
       setSearchTerm("");
@@ -26,7 +25,6 @@ const SearchFormeJuridiqueModal = ({ isOpen, onClose, onSelect }) => {
     }
   }, [isOpen]);
 
-  // Recherche avec un léger debounce
   useEffect(() => {
     if (!isOpen) return;
     if (searchTerm.trim().length < 2) {

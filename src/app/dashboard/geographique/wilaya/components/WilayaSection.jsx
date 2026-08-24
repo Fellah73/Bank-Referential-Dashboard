@@ -60,7 +60,6 @@ const WilayaSection = () => {
 
   const router = useRouter();
 
-  // Fetch wilayas list
   useEffect(() => {
     const fetchWilayas = async () => {
       try {
@@ -99,7 +98,6 @@ const WilayaSection = () => {
     fetchWilayas();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!wilayas) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -115,7 +113,6 @@ const WilayaSection = () => {
     }
   }, [wilayas, selectedStatus, searchTerm, search, searchedWilayas]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!wilayas) return;
     if (!search) return;

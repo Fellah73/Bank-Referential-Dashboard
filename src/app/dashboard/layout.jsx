@@ -4,16 +4,21 @@ import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 
 export const metadata = {
-  title: "Tableau de bord | Gestion des Réservations",
+  title: "Tableau de bord | Gestion des Référentiels",
   description:
-    "Plate-forme de gestion automatisée des réservations de la billetterie, l'hébergement et la restauration — Algérie Télécom.",
+    "Plate-forme de gestion automatisée des référentiels — Banque Algérie.",
   keywords: [
     "dashboard",
-    "réservations",
-    "billetterie",
-    "hébergement",
-    "restauration",
-    "algérie télécom",
+    "référentiels",
+    "pays",
+    "wilaya",
+    "commune",
+    "etablissement",
+    "agences",
+    "nif",
+    "activités",
+    "forme juridique",
+    "banque algérie",
   ],
 };
 

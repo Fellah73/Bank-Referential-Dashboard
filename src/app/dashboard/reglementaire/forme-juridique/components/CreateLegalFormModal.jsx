@@ -255,7 +255,6 @@ const CreateLegalFormModal = ({ isOpen, onClose, setIsUpdated }) => {
                         id="code"
                         value={legalFormData.code}
                         onChange={(e) => {
-                          // Chiffres uniquement, 2 max, zéro à gauche conservé
                           const digitsOnly = e.target.value
                             .replace(/\D/g, "")
                             .slice(0, 2);

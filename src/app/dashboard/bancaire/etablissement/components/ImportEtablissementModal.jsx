@@ -22,11 +22,11 @@ const ImportEtablissementModal = ({ isOpen, onClose, setIsUpdated }) => {
   const theme = "light";
   const fileInputRef = useRef(null);
 
-  const [mode, setMode] = useState("create"); // "create" | "update"
+  const [mode, setMode] = useState("create"); 
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [result, setResult] = useState(null); // réponse data de l'import
+  const [result, setResult] = useState(null);
 
   const currentColors = createEtablissementModalColors[theme];
 

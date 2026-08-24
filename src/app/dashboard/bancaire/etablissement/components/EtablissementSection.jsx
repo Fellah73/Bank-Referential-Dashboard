@@ -60,7 +60,6 @@ const EtablissementSection = () => {
 
   const currentColors = etablissementSectionColors[theme];
 
-  // Fetch etablissements list
   useEffect(() => {
     const fetchEtablissements = async () => {
       try {
@@ -99,7 +98,6 @@ const EtablissementSection = () => {
     fetchEtablissements();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!etablissements) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -121,7 +119,6 @@ const EtablissementSection = () => {
     searchedEtablissements,
   ]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!etablissements) return;
     if (!search) return;

@@ -39,7 +39,7 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
 
-  const [wilaya, setWilaya] = useState(null); // { code, libelle, libelleAr } pour le header
+  const [wilaya, setWilaya] = useState(null);
 
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -116,7 +116,6 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
     fetchCommunes();
   }, [wilayaCode, currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!communes) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -132,7 +131,6 @@ const CommuneSection = ({ wilayaCode: wilayaCodeProp }) => {
     }
   }, [communes, selectedStatus, searchTerm, search, searchedCommunes]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!communes) return;
     if (!search) return;

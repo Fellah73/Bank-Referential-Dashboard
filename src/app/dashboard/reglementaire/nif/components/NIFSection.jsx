@@ -51,7 +51,6 @@ const NIFSection = () => {
 
   const currentColors = nifSectionColors[theme];
 
-  // Fetch NIF list
   useEffect(() => {
     const fetchNifs = async () => {
       try {
@@ -90,7 +89,6 @@ const NIFSection = () => {
     fetchNifs();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!nifs) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -106,7 +104,6 @@ const NIFSection = () => {
     }
   }, [nifs, selectedStatus, searchTerm, search, searchedNifs]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!nifs) return;
     if (!search) return;

@@ -47,7 +47,6 @@ const LegalFormSection = () => {
 
   const currentColors = legalFormSectionColors[theme];
 
-  // Fetch legal forms list
   useEffect(() => {
     const fetchLegalForms = async () => {
       try {
@@ -86,7 +85,6 @@ const LegalFormSection = () => {
     fetchLegalForms();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!legalForms) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -102,7 +100,6 @@ const LegalFormSection = () => {
     }
   }, [legalForms, selectedStatus, searchTerm, search, searchedLegalForms]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!legalForms) return;
     if (!search) return;

@@ -294,7 +294,6 @@ const CreateNIFModal = ({ isOpen, onClose, setIsUpdated }) => {
                         id="nif"
                         value={nifData.nif}
                         onChange={(e) => {
-                          // Chiffres uniquement, 20 max, zéros à gauche conservés
                           const digitsOnly = e.target.value
                             .replace(/\D/g, "")
                             .slice(0, 20);

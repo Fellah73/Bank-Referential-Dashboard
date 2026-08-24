@@ -1,10 +1,6 @@
 import { CheckCircle, Landmark, Languages } from "lucide-react";
 import { MdBlock } from "react-icons/md";
 
-// ==== Palette Banque d'Algérie ====
-// Bleu marine #0B2E59 (accent principal) et Or #B8912F (accent secondaire)
-// -> aucune teinte de vert, rose, violet ou bleu clair pour le chrome de l'UI
-// Le vert/rouge est conservé uniquement pour la sémantique "Actif / Inactif"
 
 export const communeSectionColors = {
   light: {

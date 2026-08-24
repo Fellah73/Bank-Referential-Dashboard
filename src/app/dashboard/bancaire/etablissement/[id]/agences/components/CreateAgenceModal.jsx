@@ -242,7 +242,6 @@ const CreateAgenceModal = ({ isOpen, onClose, etablissementCode, setIsUpdated })
                         id="code"
                         value={agenceData.code}
                         onChange={(e) => {
-                          // Chiffres uniquement, 5 max, zéros à gauche conservés
                           const digitsOnly = e.target.value
                             .replace(/\D/g, "")
                             .slice(0, 5);

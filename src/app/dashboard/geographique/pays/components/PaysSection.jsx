@@ -50,7 +50,6 @@ const PaysSection = () => {
 
   const currentColors = paysSectionColors[theme];
 
-  // Fetch pays list
   useEffect(() => {
     const fetchPays = async () => {
       try {
@@ -89,7 +88,6 @@ const PaysSection = () => {
     fetchPays();
   }, [currentPage, isUpdated]);
 
-  // filter useEffect hook
   useEffect(() => {
     if (!pays) return;
     if (searchTerm !== "" && searchTerm.length < 2) return;
@@ -105,7 +103,6 @@ const PaysSection = () => {
     }
   }, [pays, selectedStatus, searchTerm, search, searchedPays]);
 
-  // search useEffect hook
   useEffect(() => {
     if (!pays) return;
     if (!search) return;

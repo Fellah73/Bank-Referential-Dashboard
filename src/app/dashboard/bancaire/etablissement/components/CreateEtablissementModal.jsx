@@ -247,7 +247,6 @@ const CreateEtablissementModal = ({ isOpen, onClose, setIsUpdated }) => {
                         id="code"
                         value={etablissementData.code}
                         onChange={(e) => {
-                          // Chiffres uniquement, 3 max, zéros à gauche conservés
                           const digitsOnly = e.target.value
                             .replace(/\D/g, "")
                             .slice(0, 3);
