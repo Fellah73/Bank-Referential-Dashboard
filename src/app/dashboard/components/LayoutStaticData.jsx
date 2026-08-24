@@ -83,7 +83,7 @@ export const sidebarItems = [
       {
         id: "reglementaire-activite",
         label: "Activité",
-        href: "/dashboard/reglementaire/activite",
+        href: "/dashboard/reglementaire/activites",
         icon: Briefcase,
         roles: ["ADMIN", "AGENT"],
       },
