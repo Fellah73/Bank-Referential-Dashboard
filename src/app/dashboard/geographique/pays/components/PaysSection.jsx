@@ -172,10 +172,13 @@ const PaysSection = () => {
   const handleExportBulk = async () => {
     setIsExporting(true);
     try {
-      const response = await fetch(`${config.apiUrl}/geographic/pays/bulk-export`, {
-        method: "GET",
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${config.apiUrl}/geographic/pays/bulk-export`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
 
       if (!response.ok) {
         console.error(`Export failed with status: ${response.status}`);
@@ -438,12 +441,16 @@ const PaysSection = () => {
 
                         const actionButtons = [
                           ...(isAdmin
-                            ? [{ icon: Edit3, title: "Modifier" }]
+                            ? [
+                                { icon: Edit3, title: "Modifier" },
+                                {
+                                  icon: item.isActive ? BanIcon : CheckIcon,
+                                  title: item.isActive
+                                    ? "Désactiver"
+                                    : "Activer",
+                                },
+                              ]
                             : []),
-                          {
-                            icon: item.isActive ? BanIcon : CheckIcon,
-                            title: item.isActive ? "Désactiver" : "Activer",
-                          },
                         ];
 
                         return (
@@ -568,7 +575,7 @@ const PaysSection = () => {
               <p className={`text-sm ${currentColors.text.secondary}`}>
                 Affichage de{" "}
                 <span className="font-medium">
-                  {(currentPage) * paysPerPage + 1}
+                  {currentPage * paysPerPage + 1}
                 </span>{" "}
                 à{" "}
                 <span className="font-medium">
@@ -596,7 +603,7 @@ const PaysSection = () => {
                 >
                   {currentPage}
                 </motion.span>
-                {(currentPage + 1) < totalPages && (
+                {currentPage + 1 < totalPages && (
                   <motion.button
                     onClick={() => setCurrentPage((prev) => prev + 1)}
                     whileHover={{ scale: 1.05 }}

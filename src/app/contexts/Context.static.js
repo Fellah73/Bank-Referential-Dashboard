@@ -1,5 +1,5 @@
 export const permissions = {
     geographique: ["ADMIN", "AGENT"],   
-    bancaire: ["ADMIN"],
-    reglementaire: ["ADMIN"],
+    bancaire: ["ADMIN","AGENT"],
+    reglementaire: ["ADMIN","AGENT"],
    };

@@ -449,12 +449,14 @@ const ActivitesSection = () => {
 
                         const actionButtons = [
                           ...(isAdmin
-                            ? [{ icon: Edit3, title: "Modifier" }]
+                            ? [
+                                { icon: Edit3, title: "Modifier" },
+                                {
+                                  icon: isActive ? BanIcon : CheckIcon,
+                                  title: isActive ? "Désactiver" : "Activer",
+                                },
+                              ]
                             : []),
-                          {
-                            icon: isActive ? BanIcon : CheckIcon,
-                            title: isActive ? "Désactiver" : "Activer",
-                          },
                         ];
 
                         return (

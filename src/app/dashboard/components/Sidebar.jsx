@@ -30,7 +30,13 @@ const Sidebar = () => {
 
     sidebarItems.forEach((item) => {
       if (item.subItems && !foundActiveTab) {
-        const sub = item.subItems.find((s) => s.href && pathname === s.href);
+        const sub = [...item.subItems]
+          .sort((a, b) => (b.href?.length || 0) - (a.href?.length || 0))
+          .find(
+            (s) =>
+              s.href &&
+              (pathname === s.href || pathname.startsWith(`${s.href}/`))
+          );
         if (sub) {
           foundActiveTab = sub.id;
           itemToExpand = item.id;

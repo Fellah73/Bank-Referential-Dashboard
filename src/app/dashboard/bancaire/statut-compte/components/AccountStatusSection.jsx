@@ -388,12 +388,14 @@ const AccountStatusSection = () => {
                                   icon: Edit3,
                                   title: "Modifier",
                                 },
+                                {
+                                  icon: item.isActive ? BanIcon : CheckIcon,
+                                  title: item.isActive
+                                    ? "Désactiver"
+                                    : "Activer",
+                                },
                               ]
                             : []),
-                          {
-                            icon: item.isActive ? BanIcon : CheckIcon,
-                            title: item.isActive ? "Désactiver" : "Activer",
-                          },
                         ];
 
                         return (
